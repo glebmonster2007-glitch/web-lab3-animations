@@ -1,0 +1,228 @@
+/*
+  Задание: Лабораторная работа №3. Анимации, трансформации, preserve-3d.
+  Автор: Иванченко Глеб Дмитриевич
+*/
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: #0e253b;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(255,255,255,.85), transparent 40%),
+    linear-gradient(160deg, #74cbff 0%, #267cc4 52%, #0d365e 100%);
+  background-attachment: fixed;
+}
+
+.container { width: min(1200px, 92%); margin: 0 auto; }
+
+.aero-header {
+  background: linear-gradient(to bottom, rgba(232,248,255,.94), rgba(120,190,238,.88) 50%, rgba(22,82,138,.96) 51%, rgba(12,52,94,.98));
+  border-bottom: 1px solid rgba(255,255,255,.75);
+  padding: 14px 0;
+}
+.aero-header .container { display: flex; align-items: center; gap: 12px; }
+.orb {
+  width: 24px; height: 24px; border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #fff, #54c2ff 45%, #0b4c85 100%);
+  border: 1px solid #fff;
+}
+.aero-header h1 { margin: 0; font-size: 1.3rem; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.6); }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 22px;
+  padding: 26px 0 40px;
+}
+
+.glass {
+  border-radius: 14px;
+  padding: 20px;
+  background: rgba(255,255,255,.78);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,.92);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 12px 26px rgba(8,38,69,.24);
+}
+.card h2 { margin: 0 0 10px; font-size: 1.1rem; color: #0c3b66; }
+.hint { margin: 0 0 10px; font-size: .85rem; color: #3d5b75; }
+
+.scene {
+  height: 260px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(226,245,255,.85), rgba(169,217,250,.75));
+  border: 1px solid rgba(255,255,255,.9);
+}
+
+/* 1. Муравьи на сахарном кубике */
+.sugar-cube {
+  width: 96px; height: 96px; border-radius: 12px;
+  background: linear-gradient(145deg, #ffffff, #dcebfa);
+  border: 2px solid rgba(255,255,255,.95);
+  box-shadow: 0 10px 22px rgba(13,54,94,.22), inset -8px -8px 16px rgba(130,175,215,.35);
+}
+.ant {
+  position: absolute;
+  width: 28px; height: 18px;
+  background: url("img/ant.png") center/contain no-repeat, radial-gradient(circle, #1e1e1e 65%, transparent 66%);
+  transform-origin: center;
+  animation: antWalk 6s linear infinite;
+}
+.ant-2 { animation-delay: -3s; }
+
+@keyframes antWalk {
+  0%   { transform: translate(-72px, -54px) rotate(0deg); }
+  25%  { transform: translate(72px, -54px) rotate(90deg); }
+  50%  { transform: translate(72px, 54px) rotate(180deg); }
+  75%  { transform: translate(-72px, 54px) rotate(270deg); }
+  100% { transform: translate(-72px, -54px) rotate(360deg); }
+}
+
+/* 2. Субмарина */
+.porthole {
+  width: 224px; height: 224px; border-radius: 50%;
+  position: relative; overflow: hidden;
+  border: 6px solid rgba(255,255,255,.9);
+  background: radial-gradient(circle at 50% 25%, #38bdf8, #0c4a6e 85%);
+  box-shadow: inset 0 0 24px rgba(0,0,0,.45);
+}
+.submarine {
+  position: relative; width: 150px; height: 90px;
+  margin: 66px auto 0;
+  transform-origin: center;
+  animation: subBob 4.5s ease-in-out infinite;
+}
+.hull {
+  position: absolute; bottom: 8px; left: 18px;
+  width: 96px; height: 42px; border-radius: 26px;
+  background: linear-gradient(to bottom, #fde047, #ca8a04);
+  border: 2px solid #1e293b;
+}
+.conning-tower {
+  position: absolute; top: 14px; left: 48px;
+  width: 34px; height: 22px; border-radius: 8px 8px 0 0;
+  background: #eab308; border: 2px solid #1e293b;
+}
+.lamp {
+  position: absolute; top: 2px; width: 10px; height: 10px; border-radius: 50%;
+  background: #fef08a; animation: lampGlow 1.6s ease-in-out infinite alternate;
+}
+.lamp.l1 { left: 50px; }
+.lamp.l2 { left: 68px; animation-delay: .8s; }
+
+.turbine {
+  position: absolute; right: 4px; bottom: 13px;
+  width: 20px; height: 32px; border-radius: 4px; overflow: hidden;
+  border: 2px solid #1e293b;
+}
+.checker-stripe {
+  width: 100%; height: 200%;
+  background: repeating-conic-gradient(#111827 0% 25%, #ffffff 0% 50%) 0 0 / 10px 10px;
+  animation: stripeScroll 0.8s linear infinite;
+}
+.cross-mech {
+  position: absolute; left: -4px; bottom: 18px;
+  width: 22px; height: 22px;
+  transform-origin: center;
+  animation: crossSpin 2.2s linear infinite;
+}
+.cross-mech::before, .cross-mech::after {
+  content: ""; position: absolute; background: #e2e8f0; border: 1.5px solid #0f172a;
+}
+.cross-mech::before { left: 9px; top: 0; width: 4px; height: 22px; }
+.cross-mech::after { top: 9px; left: 0; width: 22px; height: 4px; }
+
+.b {
+  position: absolute; bottom: -20px; border-radius: 50%;
+  background: rgba(255,255,255,.75);
+  animation: bubbleUp 4s ease-in infinite;
+}
+.b1 { left: 30px; width: 10px; height: 10px; opacity: .5; animation-duration: 3.4s; }
+.b2 { left: 85px; width: 16px; height: 16px; opacity: .35; animation-duration: 4.8s; animation-delay: -1s; }
+.b3 { left: 145px; width: 8px; height: 8px; opacity: .65; animation-duration: 3.9s; animation-delay: -2s; }
+.b4 { left: 180px; width: 13px; height: 13px; opacity: .45; animation-duration: 5.2s; animation-delay: -2.6s; }
+
+@keyframes subBob {
+  0%, 100% { transform: translateY(-6px) rotate(-12deg); }
+  50%      { transform: translateY(8px) rotate(15deg); }
+}
+@keyframes stripeScroll { to { transform: translateY(-50%); } }
+@keyframes crossSpin { to { transform: rotate(360deg); } }
+@keyframes lampGlow {
+  from { box-shadow: 0 0 4px #fef08a; opacity: .6; }
+  to   { box-shadow: 0 0 16px #fff, 0 0 26px #38bdf8; opacity: 1; }
+}
+@keyframes bubbleUp {
+  0%   { transform: translateY(0) scale(.8); }
+  100% { transform: translateY(-250px) scale(1.2); }
+}
+
+/* 3. Циклическая фигура из треугольников (выцветание синий <-> белый + поворот 125°) */
+.tri-spinner {
+  position: relative; width: 140px; height: 140px;
+  transform-origin: center;
+  animation: triRotateCycle 9s steps(1, end) infinite;
+}
+.tri {
+  position: absolute; left: 50%; top: 50%;
+  width: 0; height: 0;
+  border-left: 28px solid transparent;
+  border-right: 28px solid transparent;
+  border-bottom: 56px solid #1d70b8;
+  transform-origin: 50% 85%;
+}
+.t1 { transform: translate(-50%, -85%) rotate(0deg);   animation: fadeCycle 9s ease-in-out infinite 0s; }
+.t2 { transform: translate(-50%, -85%) rotate(120deg); animation: fadeCycle 9s ease-in-out infinite 1.5s; }
+.t3 { transform: translate(-50%, -85%) rotate(240deg); animation: fadeCycle 9s ease-in-out infinite 3s; }
+
+@keyframes fadeCycle {
+  0%, 15%   { filter: brightness(1); opacity: 1; }
+  35%, 55%  { filter: brightness(2.6) saturate(0); opacity: .95; }
+  75%, 100% { filter: brightness(1); opacity: 1; }
+}
+@keyframes triRotateCycle {
+  0%   { transform: rotate(0deg); }
+  25%  { transform: rotate(125deg); }
+  50%  { transform: rotate(250deg); }
+  75%  { transform: rotate(375deg); }
+  100% { transform: rotate(500deg); }
+}
+
+/* 4. 3D-ящики с перспективой и preserve-3d */
+.cabinet-scene { perspective: 900px; }
+.cabinet-3d {
+  display: flex; flex-direction: column; gap: 16px;
+  transform-style: preserve-3d;
+  transform: rotateY(-18deg) rotateX(8deg);
+}
+.drawer-unit { position: relative; display: block; cursor: pointer; transform-style: preserve-3d; }
+.drawer-toggle { position: absolute; opacity: 0; pointer-events: none; }
+
+.drawer-body {
+  display: block;
+  width: 210px; height: 68px;
+  border-radius: 8px;
+  background: linear-gradient(145deg, #60a5fa, #1d4ed8);
+  border: 2px solid rgba(255,255,255,.85);
+  box-shadow: 0 10px 20px rgba(10,38,69,.3);
+  transform-style: preserve-3d;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.drawer-lid {
+  position: absolute; inset: -8px 6px auto 6px; height: 22px;
+  border-radius: 6px;
+  display: grid; place-items: center;
+  font-size: .8rem; font-weight: 700; color: #092c4d;
+  background: linear-gradient(to bottom, #ffffff, #bae6fd);
+  border: 1px solid #fff;
+  transition: transform 0.3s ease;
+}
+.drawer-lid:hover { transform: translateZ(18px) translateY(-4px); }
+
+.drawer-toggle:not(:checked) + .drawer-body { transform: translateZ(0); }
+.drawer-toggle:checked + .drawer-body { transform: translateZ(48px); }

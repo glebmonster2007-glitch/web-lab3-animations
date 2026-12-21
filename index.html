@@ -1,0 +1,92 @@
+<!--
+  Задание: Лабораторная работа №3. 2D и 3D анимация и трансформация (Aero Classic).
+  Автор: Иванченко Глеб Дмитриевич
+-->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лабораторная работа №3 — 2D/3D Анимации (Aero Classic)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="aero-header">
+    <div class="container">
+      <span class="orb" aria-hidden="true"></span>
+      <h1>Лабораторная работа №3 — 2D &amp; 3D CSS Анимации</h1>
+    </div>
+  </header>
+
+  <main class="container grid">
+    <!-- 1. Муравьи на сахарном кубике -->
+    <section class="card glass">
+      <h2>1. Муравьи на сахарном кубике</h2>
+      <div class="scene ant-scene">
+        <div class="sugar-cube"></div>
+        <div class="ant ant-1" aria-label="Муравей 1"></div>
+        <div class="ant ant-2" aria-label="Муравей 2"></div>
+      </div>
+    </section>
+
+    <!-- 2. Субмарина в круге -->
+    <section class="card glass">
+      <h2>2. Субмарина в круге</h2>
+      <div class="scene sub-scene">
+        <div class="porthole">
+          <div class="bubbles">
+            <span class="b b1"></span>
+            <span class="b b2"></span>
+            <span class="b b3"></span>
+            <span class="b b4"></span>
+          </div>
+          <div class="submarine">
+            <div class="lamp l1"></div>
+            <div class="lamp l2"></div>
+            <div class="conning-tower"></div>
+            <div class="hull"></div>
+            <div class="turbine">
+              <div class="checker-stripe"></div>
+            </div>
+            <div class="cross-mech"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Циклическая фигура из треугольников -->
+    <section class="card glass">
+      <h2>3. Треугольники (выцветание + 125°)</h2>
+      <div class="scene tri-scene">
+        <div class="tri-spinner">
+          <div class="tri t1"></div>
+          <div class="tri t2"></div>
+          <div class="tri t3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 3D-фигура с вложенными ящиками -->
+    <section class="card glass">
+      <h2>4. 3D-ящики (preserve-3d + checkbox)</h2>
+      <p class="hint">Наведи на крышку — выдвинется крышка. Нажми на чекбокс — выдвинется ящик.</p>
+      <div class="scene cabinet-scene">
+        <div class="cabinet-3d">
+          <label class="drawer-unit">
+            <input type="checkbox" class="drawer-toggle">
+            <span class="drawer-body">
+              <span class="drawer-lid">Крышка 1</span>
+            </span>
+          </label>
+          <label class="drawer-unit">
+            <input type="checkbox" class="drawer-toggle">
+            <span class="drawer-body">
+              <span class="drawer-lid">Крышка 2</span>
+            </span>
+          </label>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
